@@ -1,0 +1,71 @@
+# General skills and rules imported into catalog/skills and catalog/rules (provider-neutral, no MCP).
+# Only stack-agnostic content: language/framework/tool-specific guidance is generated per target repo
+# by the stack-builder skill.
+# Columns (tab-separated):
+#   name    target name (skill folder or rule file name without .md)
+#   kind    skill (copy the whole folder) | skill-from-file (wrap one Markdown file as SKILL.md) | rule
+#   src     ponytail | ecc | caveman | meta
+#   path    path inside the source repo (folder for skill, file otherwise)
+#   desc    description for skill-from-file (otherwise -)
+#
+# ---------- ponytail (minimal code) ----------
+ponytail	skill	ponytail	skills/ponytail	-
+ponytail-review	skill	ponytail	skills/ponytail-review	-
+ponytail-audit	skill	ponytail	skills/ponytail-audit	-
+ponytail-debt	skill	ponytail	skills/ponytail-debt	-
+ponytail-gain	skill	ponytail	skills/ponytail-gain	-
+ponytail-help	skill	ponytail	skills/ponytail-help	-
+ponytail	rule	ponytail	.agents/rules/ponytail.md	-
+# ---------- ECC rules/common ----------
+coding-style	rule	ecc	rules/common/coding-style.md	-
+code-review	rule	ecc	rules/common/code-review.md	-
+development-workflow	rule	ecc	rules/common/development-workflow.md	-
+git-workflow	rule	ecc	rules/common/git-workflow.md	-
+patterns	rule	ecc	rules/common/patterns.md	-
+performance	rule	ecc	rules/common/performance.md	-
+security	rule	ecc	rules/common/security.md	-
+testing	rule	ecc	rules/common/testing.md	-
+# ---------- ECC general skills ----------
+tdd-workflow	skill	ecc	skills/tdd-workflow	-
+verification-loop	skill	ecc	skills/verification-loop	-
+security-review	skill	ecc	skills/security-review	-
+error-handling	skill	ecc	skills/error-handling	-
+api-design	skill	ecc	skills/api-design	-
+architecture-decision-records	skill	ecc	skills/architecture-decision-records	-
+codebase-onboarding	skill	ecc	skills/codebase-onboarding	-
+database-migrations	skill	ecc	skills/database-migrations	-
+deployment-patterns	skill	ecc	skills/deployment-patterns	-
+iterative-retrieval	skill	ecc	skills/iterative-retrieval	-
+contract-first	skill	ecc	skills/contract-first	-
+change-impact	skill	ecc	skills/change-impact	-
+hexagonal-architecture	skill	ecc	skills/hexagonal-architecture	-
+intent-driven-development	skill	ecc	skills/intent-driven-development	-
+inherit-legacy-style	skill	ecc	skills/inherit-legacy-style	-
+production-audit	skill	ecc	skills/production-audit	-
+ai-regression-testing	skill	ecc	skills/ai-regression-testing	-
+context-and-decisions	skill	ecc	skills/context-and-decisions	-
+latency-critical-systems	skill	ecc	skills/latency-critical-systems	-
+module-governance	skill	ecc	skills/module-governance	-
+living-docs-governance	skill	ecc	skills/living-docs-governance	-
+council	skill	ecc	skills/council	-
+# ---------- caveman work patterns (procedures, not the caveman voice) ----------
+investigate-first	skill	caveman	skills/investigate-first	-
+lean-build	skill	caveman	skills/lean-build	-
+surgical-patch	skill	caveman	skills/surgical-patch	-
+safe-refactor	skill	caveman	skills/safe-refactor	-
+migration	skill	caveman	skills/migration	-
+verify-and-stop	skill	caveman	skills/verify-and-stop	-
+# ---------- metaswarm process (BEADS steps are optional: skipped when .beads/ is absent) ----------
+plan-review-gate	skill	meta	skills/plan-review-gate	-
+design-review-gate	skill	meta	skills/design-review-gate	-
+self-reflect	skill-from-file	meta	commands/self-reflect.md	Extract learnings from recent PR reviews, conversations and session patterns, then propose concrete changes to the project's instruction files (AGENTS.md, CLAUDE.md, GEMINI.md). Use after a round of work or when the user asks to reflect or capture lessons.
+#
+# EXCLUDED
+#   ecc: search-first, deep-research, documentation-lookup (need MCP servers); strategic-compact, context-budget, delivery-gate,
+#        safety-guard, config-health (Claude hooks / harness meters); eval-harness, tdd-only ECC scripts, docs-governance,
+#        brownfield-retrospective, blueprint, prompt-optimizer, agentic-engineering (need ECC scripts/commands or duplicate orchestrate);
+#        repo-scan, security-scan, plan-canvas, code-tour (external tools); coding-standards, git-workflow (covered by rules);
+#        conventional-commit-review (= commit-reviewer agent); accessibility (= a11y-architect agent); token-budget-advisor (= token-diet);
+#        e2e-testing, backend-patterns (stack-specific); rules/common/agents.md (ECC agent list), rules/common/hooks.md (Claude hooks)
+#   meta: brainstorming-extension (needs the superpowers plugin); handoff (= own handoff skill)
+#   caveman: voice skills (caveman, ultracave, ...) are installed by install-deps.sh, not copied

@@ -1,0 +1,4 @@
+# <stack-id> probable causes for run_quiet.sh. Format: <extended regex> :: <message>
+# Derive from real error messages of the tools this repo uses (compiler, test runner, package manager, linker).
+# Keep 5-15 lines; most specific patterns first.
+<regex> :: <probable cause and first thing to check>

@@ -1,0 +1,7 @@
+# Generic probable causes. Format: <extended regex> :: <message>
+command not found|is not recognized as an internal or external command :: Tool not installed or not in PATH (see the "command not found" line)
+Permission denied :: Permission denied: chmod +x the script or fix the output dir permissions
+not a git repository :: Not a git checkout: run from inside the repository
+Could not resolve host|Connection refused|ETIMEDOUT|ENOTFOUND|UnknownHost|Temporary failure in name resolution :: Network unreachable: dependencies cannot be downloaded (offline mode or proxy?)
+No space left on device :: Disk full: clean build dirs or caches
+Killed$|out of memory|OutOfMemoryError|signal 9 :: Out of memory: reduce parallel jobs (-j) or heap size

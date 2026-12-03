@@ -1,0 +1,102 @@
+# Agent catalog selection. One line per imported agent; anything not listed is excluded (see the
+# "# EXCLUDED" section at the end for the reason of each exclusion).
+# Columns (tab-separated):
+#   name      target agent name in the catalog
+#   src       ecc | maestro | meta | furai
+#   srcname   file name (without .md) in the source repo
+#   category  catalog folder
+#   tier      fast | balanced | deep, or - (derive from the source model: haiku=fast, sonnet/inherit=balanced, opus/fable=deep)
+#   access    read | write, or - (derive from source tools: Edit/Write => write; no tools => write)
+#   auto      unused (kept for format compatibility), always -
+#
+# ---------- planning ----------
+planner	ecc	planner	planning	deep	-	-
+architect	ecc	architect	planning	deep	-	-
+code-architect	ecc	code-architect	planning	-	-	-
+code-explorer	ecc	code-explorer	planning	-	-	-
+spec-miner	ecc	spec-miner	planning	deep	-	-
+deep-researcher	meta	deep-researcher	planning	deep	read	-
+citation-checker	meta	citation-checker	planning	fast	read	-
+plan-reviewer	meta	plan-reviewer	planning	deep	read	-
+design-reviewer	meta	design-reviewer	planning	deep	read	-
+product-manager	maestro	product-manager	planning	-	-	-
+docs-lookup	ecc	docs-lookup	planning	fast	-	-
+# ---------- build ----------
+coder	maestro	coder	build	-	-	-
+mechanical-coder	meta	mechanical-coder	build	fast	write	-
+debugger	maestro	debugger	build	-	-	-
+code-simplifier	ecc	code-simplifier	build	-	-	-
+refactor-cleaner	ecc	refactor-cleaner	build	-	-	-
+performance-optimizer	ecc	performance-optimizer	build	-	-	-
+api-designer	maestro	api-designer	build	-	-	-
+integration-engineer	maestro	integration-engineer	build	-	-	-
+prompt-engineer	maestro	prompt-engineer	build	-	-	-
+# ---------- testing ----------
+tester	maestro	tester	testing	-	-	-
+tdd-guide	ecc	tdd-guide	testing	-	-	-
+pr-test-analyzer	ecc	pr-test-analyzer	testing	-	-	-
+# ---------- review ----------
+comment-analyzer	ecc	comment-analyzer	review	fast	-	-
+type-design-analyzer	ecc	type-design-analyzer	review	-	-	-
+silent-failure-hunter	ecc	silent-failure-hunter	review	-	-	-
+commit-reviewer	ecc	commit-reviewer	review	-	-	-
+agent-evaluator	ecc	agent-evaluator	review	-	-	-
+# ---------- security / compliance ----------
+security-reviewer	ecc	security-reviewer	security	-	-	-
+compliance-reviewer	maestro	compliance-reviewer	security	-	-	-
+healthcare-reviewer	ecc	healthcare-reviewer	security	-	-	-
+opensource-sanitizer	ecc	opensource-sanitizer	security	-	-	-
+opensource-forker	ecc	opensource-forker	security	-	-	-
+opensource-packager	ecc	opensource-packager	security	-	-	-
+# ---------- design / docs / i18n ----------
+technical-writer	maestro	technical-writer	design-docs	-	-	-
+ux-designer	maestro	ux-designer	design-docs	-	-	-
+a11y-architect	ecc	a11y-architect	design-docs	-	-	-
+design-system-engineer	maestro	design-system-engineer	design-docs	-	-	-
+i18n-specialist	maestro	i18n-specialist	design-docs	-	-	-
+seo-specialist	ecc	seo-specialist	design-docs	-	-	-
+# ---------- ops / infra ----------
+devops-engineer	maestro	devops-engineer	ops	-	-	-
+platform-engineer	maestro	platform-engineer	ops	-	-	-
+cloud-architect	maestro	cloud-architect	ops	-	-	-
+site-reliability-engineer	maestro	site-reliability-engineer	ops	-	-	-
+observability-engineer	maestro	observability-engineer	ops	-	-	-
+release-manager	maestro	release-manager	ops	-	-	-
+database-administrator	maestro	database-administrator	ops	-	-	-
+network-architect	ecc	network-architect	ops	-	-	-
+network-config-reviewer	ecc	network-config-reviewer	ops	-	-	-
+network-troubleshooter	ecc	network-troubleshooter	ops	-	-	-
+homelab-architect	ecc	homelab-architect	ops	-	-	-
+# ---------- data / ML ----------
+data-engineer	maestro	data-engineer	data-ml	-	-	-
+analytics-engineer	maestro	analytics-engineer	data-ml	-	-	-
+ml-engineer	maestro	ml-engineer	data-ml	-	-	-
+mlops-engineer	maestro	mlops-engineer	data-ml	-	-	-
+mle-reviewer	ecc	mle-reviewer	data-ml	-	-	-
+rag-pipeline-reviewer	ecc	rag-pipeline-reviewer	data-ml	-	-	-
+# ---------- databases ----------
+# ---------- integration: messaging, APIs, auth, payments ----------
+# ---------- languages: reviewers / build resolvers (target languages auto-install) ----------
+# ---------- mainframe ----------
+# ---------- frameworks (auto-install with the matching framework pack) ----------
+# ---------- mobile ----------
+mobile-engineer	maestro	mobile-engineer	build	-	-	-
+#
+# EXCLUDED (duplicate function -> kept agent in brackets, or out of scope)
+#   ecc code-reviewer, maestro code-reviewer, meta adversarial-reviewer, ccg team-reviewer, caveman cavecrew-reviewer -> [reviewer] (own, wired to review.sh)
+#   maestro architect, maestro solutions-architect, meta architect-agent, meta cto-agent, ccg team-architect -> [architect]
+#   meta planner, ccg planner -> [planner];  meta coder, meta supercoder, meta security-coder, caveman cavecrew-builder -> [coder] (stack coders are generated per repo)
+#   meta codebase-researcher, meta researcher, caveman cavecrew-investigator -> [code-explorer];  meta deep-researcher-second -> [deep-researcher]
+#   meta debugger -> [debugger];  maestro refactor -> [code-simplifier];  maestro performance-engineer -> [performance-optimizer]
+#   maestro security-engineer, meta security-auditor-agent, meta security-design-agent, furai owasp-top10-expert -> [security-reviewer]
+#   maestro accessibility-specialist -> [a11y-architect];  maestro seo-specialist -> [seo-specialist ecc]
+#   meta test-automator-agent, ccg team-qa -> [tester];  meta release-engineer-agent -> [release-manager];  meta sre-agent -> [site-reliability-engineer]
+#   meta product-manager-agent -> [product-manager];  meta designer-agent, meta ux-reviewer-agent, ccg ui-ux-designer -> [ux-designer]
+#   ecc doc-updater (needs ECC codemap scripts), ccg init-architect -> [technical-writer]
+#   furai c/cpp/python/java/rust/typescript-expert -> dropped (stack coders are generated per repo);  furai postgres-expert -> [database-reviewer];  furai rest-expert -> [api-designer]
+#   meta issue-orchestrator, meta swarm-coordinator-agent -> [orchestrator] (own; theirs need GitHub Issues + BEADS)
+#   Runtime-specific: ecc gan-planner/gan-generator/gan-evaluator (GAN harness), ecc harness-optimizer, ecc loop-operator, ecc conversation-analyzer (hookify),
+#     meta knowledge-curator-agent, meta metrics-agent, meta slack-coordinator-agent, meta pr-shepherd-agent, meta customer-service-agent (BEADS/Slack/swarm), ccg get-current-datetime
+#   Not software engineering: ecc chief-of-staff, ecc marketing-agent, maestro copywriter, maestro content-strategist
+#   Stack-specific (languages, frameworks, libraries, tools, platforms): NOT imported. Stack agents are generated per target repo
+#     by the stack-builder skill after online research (decision 2026-12-02). Removed: actix-expert, android-expert, angular-expert, angularjs-expert, ansible-expert, aspnet-core-expert, astro-expert, auth0-expert, ava-expert, bash-expert, bengali-reviewer, braintree-expert, bullmq-expert, bun-expert, cassandra-expert, celery-expert, circleci-expert, clojure-expert, cobol-engineer, cockroachdb-expert, cpp-build-resolver, cpp-reviewer, csharp-expert, csharp-reviewer, css-expert, cypress-expert, dart-build-resolver, dart-expert, database-reviewer, db2-dba, deno-expert, django-build-resolver, django-expert, django-reviewer, docker-expert, dynamodb-expert, e2e-runner, elasticsearch-expert, electron-expert, elixir-expert, elk-expert, erlang-expert, expo-expert, express-expert, fastapi-expert, fastapi-reviewer, fastify-expert, fiber-expert, flask-expert, flutter-expert, flutter-reviewer, flyway-expert, fsharp-reviewer, gdscript-reviewer, gin-expert, github-actions-expert, gitlab-ci-expert, go-build-resolver, go-expert, go-reviewer, grafana-expert, graphql-expert, grpc-expert, harmonyos-app-resolver, haskell-expert, hlasm-assembler-specialist, html-expert, ibm-i-specialist, ios-expert, jasmine-expert, java-build-resolver, java-reviewer, javascript-expert, jenkins-expert, jest-expert, jquery-expert, jwt-expert, kafka-expert, keycloak-expert, knex-expert, kotlin-build-resolver, kotlin-expert, kotlin-reviewer, kubernetes-expert, langchain-expert, laravel-expert, liquibase-expert, loki-expert, lua-expert, mariadb-expert, mocha-expert, mongodb-expert, mongoose-expert, mqtt-expert, mssql-expert, mysql-expert, nats-expert, neo4j-expert, nestjs-expert, nextjs-expert, nodejs-expert, numpy-expert, oauth-oidc-expert, ocaml-expert, openai-api-expert, openapi-expert, opensearch-expert, opentelemetry-expert, pandas-expert, perl-expert, phoenix-expert, php-expert, php-reviewer, playwright-expert, prisma-expert, prometheus-expert, pulumi-expert, puppeteer-expert, python-reviewer, pytorch-build-resolver, pytorch-expert, qt-expert, rabbitmq-expert, rails-expert, react-build-resolver, react-expert, react-native-expert, react-reviewer, redis-expert, remix-expert, rollup-expert, ruby-expert, ruby-reviewer, rust-build-resolver, rust-reviewer, scala-expert, scikit-learn-expert, selenium-expert, sequelize-expert, sidekiq-expert, sns-expert, solidjs-expert, spring-boot-expert, sql-expert, sqlite-expert, sqs-expert, stripe-expert, svelte-expert, swift-build-resolver, swift-expert, swift-reviewer, swiftui-expert, tailwind-expert, tauri-expert, tensorflow-expert, terraform-expert, testcafe-expert, trpc-expert, typeorm-expert, typescript-build-resolver, typescript-reviewer, unreal-expert, vector-db-expert, vitest-expert, vue-expert, vue-reviewer, webpack-expert, websocket-expert, zos-sysprog

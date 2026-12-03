@@ -1,0 +1,13 @@
+{
+  "providers": ["claude", "gemini"],
+  "policy": {
+    "timeout_seconds": 900,
+    "stall_timeout_seconds": 600,
+    "enforcement_mode": "strict",
+    "max_provider_parallelism": 2,
+    "perspectives": {
+      "claude": "correctness, design and maintainability",
+      "gemini": "security, edge cases and error handling"
+    }
+  }
+}
